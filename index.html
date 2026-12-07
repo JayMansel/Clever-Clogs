@@ -2437,7 +2437,7 @@ class HostGame {
   }
   openWord(i, now) {
     this.wi = i; this.phase = "question";
-    this.wr = { id: "w" + this.round + "." + i, word: this.ws[i], startedAt: now, deadline: now + this.wsettings.secs * 1000, boards: {}, solved: {}, order: [] };
+    this.wr = { id: "w" + this.gid + "." + this.round + "." + i, word: this.ws[i], startedAt: now, deadline: now + this.wsettings.secs * 1000, boards: {}, solved: {}, order: [] };
     for (const pid of this.order) this.wr.boards[pid] = [];
     return this.bump(now);
   }
@@ -2677,7 +2677,7 @@ class HostGame {
     }
     if (this.game === "word" && (this.phase === "question" || this.phase === "reveal") && this.wi >= 0) {
       const wr = this.wr, done = this.phase === "reveal", last = this.wresults[this.wresults.length - 1];
-      const src = wr || { id: "w" + this.round + "." + this.wi, boards: {}, solved: {}, deadline: now };
+      const src = wr || { id: "w" + this.gid + "." + this.round + "." + this.wi, boards: {}, solved: {}, deadline: now };
       s.w = {
         id: src.id, n: this.wi + 1, of: this.ws.length, len: WORD_RULES.len, tries: WORD_RULES.tries,
         left: Math.max(0, src.deadline - now), secs: this.wsettings.secs,
